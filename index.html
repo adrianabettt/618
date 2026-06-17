@@ -3,9 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Conceitos-Chave — Computação</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<title>Avaliação — Conceitos-Chave da Computação</title>
 <style>
   :root{
     --cream:#FAF5EC;
@@ -18,137 +16,170 @@
     --coral:#FF7A50;
     --coral-dark:#E4602F;
     --coral-bg:#FFEFE6;
-    --gold:#FFC23C;
+    --gold:#E2A317;
+    --gold-bg:#FFF6DE;
+    --red:#D6453D;
+    --red-bg:#FCE7E4;
+    --green:#2E9C4A;
+    --green-bg:#E4F6E8;
     --line:#E4DCCB;
+    --font-display: ui-rounded, "Segoe UI Rounded", "SF Pro Rounded", "Trebuchet MS", system-ui, sans-serif;
+    --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   }
   *{ box-sizing:border-box; }
   body{
-    margin:0;
-    font-family:'Nunito', sans-serif;
+    margin:0; font-family:var(--font-body);
     background:
       radial-gradient(circle at 10% 6%, #EAF4F2 0%, transparent 45%),
       radial-gradient(circle at 95% 14%, #FFEFE2 0%, transparent 40%),
       var(--cream);
-    color:var(--ink);
-    padding: 28px 16px 60px;
+    color:var(--ink); padding:24px 14px 70px;
   }
-  .wrap{ max-width: 920px; margin:0 auto; }
+  .wrap{ max-width:920px; margin:0 auto; }
 
-  /* ---- header ---- */
-  header{ display:flex; align-items:flex-start; gap:18px; margin-bottom:24px; }
-  .mascot{
-    flex:0 0 64px; width:64px; height:64px; border-radius:18px;
+  /* header */
+  header{ display:flex; align-items:center; gap:16px; margin-bottom:14px; flex-wrap:wrap; }
+  .mascot{ flex:0 0 56px; width:56px; height:56px; border-radius:16px;
     background:linear-gradient(155deg, var(--teal), var(--teal-dark));
-    display:flex; align-items:center; justify-content:center;
-    box-shadow:0 6px 0 rgba(11,90,88,.25);
+    display:flex; align-items:center; justify-content:center; box-shadow:0 5px 0 rgba(11,90,88,.25); }
+  .mascot svg{ width:30px; height:30px; }
+  h1{ font-family:var(--font-display); font-size:clamp(20px,4.4vw,27px); margin:0; color:var(--teal-dark); line-height:1.2; }
+  .status-pill{
+    margin-left:auto; background:var(--paper); border:2px solid var(--line); border-radius:999px;
+    padding:7px 14px; font-weight:800; font-size:12.5px; color:var(--ink-soft); white-space:nowrap;
   }
-  .mascot svg{ width:34px; height:34px; }
-  .eyebrow{ font-weight:800; letter-spacing:.08em; text-transform:uppercase; font-size:12px; color:var(--coral-dark); margin:0 0 4px; }
-  h1{ font-family:'Baloo 2', sans-serif; font-size:clamp(24px,5vw,32px); margin:0 0 6px; color:var(--teal-dark); line-height:1.15; }
-  .sub{ margin:0; color:var(--ink-soft); font-size:15px; font-weight:600; }
+  .status-pill b{ color:var(--teal-dark); }
 
-  .section-title{
-    font-family:'Baloo 2', sans-serif; font-size:18px; color:var(--teal-dark);
-    margin:34px 0 6px; display:flex; align-items:center; gap:8px;
-  }
-  .section-title .num{
-    width:26px; height:26px; border-radius:50%; background:var(--teal); color:#fff;
-    font-size:13px; font-weight:800; display:flex; align-items:center; justify-content:center; flex:0 0 auto;
-  }
-  .section-help{ margin:0 0 18px; font-size:14px; color:var(--ink-soft); font-weight:600; }
+  /* section / activity card */
+  .activity{ background:var(--paper); border:2px solid var(--line); border-radius:18px; padding:20px 20px 22px; margin-bottom:20px; }
+  .activity-head{ display:flex; align-items:flex-start; gap:12px; margin-bottom:12px; flex-wrap:wrap; }
+  .a-num{ flex:0 0 30px; width:30px; height:30px; border-radius:50%; background:var(--teal); color:#fff;
+    font-weight:800; font-size:14px; display:flex; align-items:center; justify-content:center; }
+  .a-title-block{ flex:1; min-width:180px; }
+  .a-title{ font-family:var(--font-display); font-weight:700; font-size:17px; color:var(--ink); margin:0 0 3px; }
+  .a-skill{ font-size:12px; font-weight:700; color:var(--ink-soft); }
+  .pill{ font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.04em; border-radius:999px; padding:4px 11px; flex:0 0 auto; }
+  .pill.facil{ background:var(--teal-bg); color:var(--teal-dark); }
+  .pill.medio{ background:var(--gold-bg); color:var(--gold); }
+  .pill.dificil{ background:var(--coral-bg); color:var(--coral-dark); }
+  .a-instruction{ font-size:13.5px; font-weight:700; color:var(--ink-soft); margin:0 0 14px; }
 
-  /* ---- flow diagram ---- */
-  .flow{
-    background:var(--paper); border:2px solid var(--line); border-radius:18px;
-    padding:26px 22px 30px;
-  }
-  .flow-row{ display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap; }
-  .flow-node{
-    font-family:'Baloo 2'; font-weight:700; font-size:14.5px; text-align:center;
-    padding:14px 16px; border-radius:12px; min-width:128px; line-height:1.25;
-  }
-  .flow-node.problem{ background:var(--teal-bg); color:var(--teal-dark); border:2px solid var(--teal); }
-  .flow-node.solution{ background:var(--coral-bg); color:var(--coral-dark); border:2px solid var(--coral); }
-  .flow-node.final{ background:linear-gradient(135deg, var(--teal), var(--teal-dark)); color:#fff; border:none; min-width:200px; font-size:16px; }
-  .arrow{ font-size:22px; color:var(--ink-soft); flex:0 0 auto; }
-  .flow-caption{
-    text-align:center; font-size:13px; font-weight:700; color:var(--ink-soft);
-    margin:22px 0 14px;
-  }
-  .flow-merge{ display:flex; flex-direction:column; align-items:center; gap:14px; }
-  .flow-merge-row{ display:flex; gap:14px; align-items:center; justify-content:center; flex-wrap:wrap; }
-  .plus{ font-family:'Baloo 2'; font-size:20px; color:var(--ink-soft); }
-  .down-arrow{ font-size:22px; color:var(--ink-soft); margin:6px 0; }
-
-  /* ---- legend ---- */
-  .legend{ display:flex; gap:18px; justify-content:center; margin-top:18px; flex-wrap:wrap; }
-  .legend span{ display:flex; align-items:center; gap:6px; font-size:12.5px; font-weight:700; color:var(--ink-soft); }
-  .dot{ width:12px; height:12px; border-radius:4px; display:inline-block; }
-  .dot.problem{ background:var(--teal); }
-  .dot.solution{ background:var(--coral); }
-
-  /* ---- cards grid ---- */
-  .cards-grid{ display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:4px; }
-  @media (max-width:640px){ .cards-grid{ grid-template-columns:1fr; } }
-
-  .card-scene{ perspective:1200px; height:172px; }
-  .card{
-    position:relative; width:100%; height:100%; cursor:pointer;
-    transform-style:preserve-3d; transition:transform .55s cubic-bezier(.4,.2,.2,1);
-  }
-  .card.flipped{ transform:rotateY(180deg); }
-  .face{
-    position:absolute; inset:0; border-radius:16px; padding:18px;
-    backface-visibility:hidden; display:flex; flex-direction:column;
-  }
-  .face.front{
-    background:var(--paper); border:2px solid var(--line);
-    align-items:flex-start; justify-content:space-between;
-  }
-  .face.back{
-    transform:rotateY(180deg); color:#fff; justify-content:center;
-  }
-  .card.problem .face.back{ background:linear-gradient(150deg, var(--teal), var(--teal-dark)); }
-  .card.solution .face.back{ background:linear-gradient(150deg, var(--coral), var(--coral-dark)); }
-
-  .card-tag{ font-size:11px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; }
-  .card.problem .card-tag{ color:var(--teal); }
-  .card.solution .card-tag{ color:var(--coral-dark); }
-  .card-term{ font-family:'Baloo 2'; font-weight:700; font-size:20px; color:var(--ink); }
-  .card-hint{ font-size:12px; color:var(--ink-soft); font-weight:600; }
-
-  .face.back .def{ font-size:14px; font-weight:700; line-height:1.4; margin:0 0 10px; }
-  .face.back .ex{ font-size:12.5px; font-weight:600; opacity:.92; line-height:1.4; margin:0; }
-  .face.back .ex b{ font-weight:800; }
-
-  /* ---- quiz ---- */
-  .quiz{ background:var(--paper); border:2px solid var(--line); border-radius:18px; padding:22px 22px 24px; }
-  .quiz-item{ margin-bottom:16px; }
-  .quiz-item:last-of-type{ margin-bottom:8px; }
-  .quiz-text{ font-size:14.5px; font-weight:700; color:var(--ink); margin:0 0 8px; line-height:1.5; }
-  select.blank{
-    font-family:'Nunito', sans-serif; font-weight:800; font-size:14px;
-    color:var(--teal-dark); background:var(--teal-bg); border:2px solid var(--teal);
-    border-radius:8px; padding:6px 10px; cursor:pointer;
-  }
-  select.blank.correct{ background:#E4F6E8; border-color:#2E9C4A; color:#1F7A36; }
-  select.blank.wrong{ background:#FCE7E4; border-color:#E4602F; color:#C24420; }
-  .feedback-line{ font-size:12.5px; font-weight:700; margin-top:6px; display:none; }
-  .feedback-line.show{ display:block; }
-  .feedback-line.ok{ color:#2E9C4A; }
-  .feedback-line.no{ color:#E4602F; }
-
-  .quiz-actions{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-top:18px; padding-top:16px; border-top:1px dashed var(--line); }
-  .score{ font-family:'Baloo 2'; font-weight:700; color:var(--teal-dark); font-size:16px; }
-  button.action{
-    font-family:'Nunito', sans-serif; font-weight:800; font-size:14px; border:none; border-radius:10px;
-    padding:11px 20px; cursor:pointer; transition:transform .15s ease;
-  }
+  /* generic buttons */
+  button.action{ font-family:var(--font-body); font-weight:800; font-size:13.5px; border:none; border-radius:10px;
+    padding:10px 18px; cursor:pointer; transition:transform .12s ease; }
   button.action:active{ transform:translateY(2px); }
+  button.action:disabled{ opacity:.45; cursor:not-allowed; }
   .btn-check{ background:var(--teal); color:#fff; }
-  .btn-reset{ background:#fff; color:var(--ink-soft); border:2px solid var(--line); }
+  .btn-ghost{ background:#fff; color:var(--ink-soft); border:2px solid var(--line); }
 
-  footer{ text-align:center; margin-top:34px; font-size:12px; color:var(--ink-soft); }
+  .a-footer{ display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:14px; flex-wrap:wrap; }
+  .a-result{ font-size:13px; font-weight:800; color:var(--teal-dark); display:none; }
+  .a-result.show{ display:inline-block; }
+
+  /* ---- Activity 1 & 6 : multiple choice ---- */
+  .mc-q{ margin-bottom:16px; }
+  .mc-q:last-child{ margin-bottom:0; }
+  .mc-q-head{ display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+  .mc-icon{ width:34px; height:34px; flex:0 0 34px; display:flex; align-items:center; justify-content:center;
+    background:var(--teal-bg); border-radius:10px; font-size:18px; }
+  .mc-q-text{ font-size:13.5px; font-weight:700; margin:0; }
+  .mc-options{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  @media (max-width:560px){ .mc-options{ grid-template-columns:1fr; } }
+  .opt-btn{ text-align:left; font-family:var(--font-body); font-size:12.8px; font-weight:700; color:var(--ink);
+    background:#fff; border:2px solid var(--line); border-radius:10px; padding:9px 12px; cursor:pointer; transition:all .15s ease; }
+  .opt-btn:hover{ border-color:var(--teal); }
+  .opt-btn.selected{ border-color:var(--teal); background:var(--teal-bg); }
+  .opt-btn.correct{ border-color:var(--green); background:var(--green-bg); color:#1F7A36; }
+  .opt-btn.wrong{ border-color:var(--red); background:var(--red-bg); color:#A83227; }
+  .opt-btn:disabled{ cursor:default; }
+
+  /* ---- Activity 2: true/false ---- */
+  .tf-item{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 0; border-bottom:1px dashed var(--line); flex-wrap:wrap; }
+  .tf-item:last-child{ border-bottom:none; }
+  .tf-text{ font-size:13.3px; font-weight:700; flex:1; min-width:200px; }
+  .tf-buttons{ display:flex; gap:6px; }
+  .tf-btn{ font-family:var(--font-body); font-weight:800; font-size:12px; border:2px solid var(--line); background:#fff;
+    border-radius:8px; padding:7px 12px; cursor:pointer; }
+  .tf-btn.selected{ border-color:var(--teal); background:var(--teal-bg); }
+  .tf-btn.correct{ border-color:var(--green); background:var(--green-bg); color:#1F7A36; }
+  .tf-btn.wrong{ border-color:var(--red); background:var(--red-bg); color:#A83227; }
+  .tf-btn:disabled{ cursor:default; }
+
+  /* ---- Activity 3: matching via select ---- */
+  .match-item{ margin-bottom:12px; }
+  .match-left{ font-size:13.3px; font-weight:700; margin-bottom:6px; background:var(--teal-bg); color:var(--teal-dark);
+    border-radius:10px; padding:9px 12px; }
+  select.match-select, select.pos-select{
+    width:100%; font-family:var(--font-body); font-weight:700; font-size:12.8px; color:var(--ink);
+    background:#fff; border:2px solid var(--line); border-radius:9px; padding:8px 10px; cursor:pointer;
+  }
+  select.correct{ border-color:var(--green); background:var(--green-bg); color:#1F7A36; }
+  select.wrong{ border-color:var(--red); background:var(--red-bg); color:#A83227; }
+
+  /* ---- Activity 4: memory ---- */
+  .memory-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; max-width:480px; margin:0 auto; }
+  @media (max-width:480px){ .memory-grid{ grid-template-columns:repeat(2,1fr); } }
+  .mem-card{ aspect-ratio:1/0.85; border-radius:12px; border:2px solid var(--line); background:var(--teal-bg);
+    display:flex; align-items:center; justify-content:center; text-align:center; font-size:11.5px; font-weight:800;
+    color:var(--teal-dark); cursor:pointer; padding:6px; line-height:1.2; user-select:none; transition:all .15s ease; }
+  .mem-card.hidden-face{ background:var(--teal-dark); color:transparent; font-size:20px; }
+  .mem-card.hidden-face::after{ content:"?"; color:#fff; font-family:var(--font-display); }
+  .mem-card.matched{ background:var(--green-bg); border-color:var(--green); color:#1F7A36; cursor:default; }
+  .mem-card.mismatch{ background:var(--red-bg); border-color:var(--red); color:#A83227; }
+  .mem-status{ text-align:center; font-size:12.5px; font-weight:700; color:var(--ink-soft); margin-top:12px; }
+
+  /* ---- Activity 5: ordering ---- */
+  .order-item{ display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px dashed var(--line); flex-wrap:wrap; }
+  .order-item:last-child{ border-bottom:none; }
+  .order-text{ font-size:13.3px; font-weight:700; flex:1; min-width:200px; }
+  select.pos-select{ width:84px; flex:0 0 84px; }
+
+  /* ---- Activity 6: simulator ---- */
+  .sim-box{ background:var(--coral-bg); border:2px solid var(--coral); border-radius:14px; padding:16px; margin-bottom:16px; }
+  .sim-row{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px; }
+  .sim-field{ flex:1; min-width:140px; }
+  .sim-field label{ display:block; font-size:11.5px; font-weight:800; color:var(--coral-dark); margin-bottom:4px; }
+  .sim-field input{ width:100%; font-family:var(--font-body); font-weight:700; font-size:14px; padding:8px 10px;
+    border:2px solid var(--coral); border-radius:8px; }
+  .sim-btn{ background:var(--coral); color:#fff; }
+  .sim-output{ margin-top:10px; font-weight:800; font-size:14px; color:var(--coral-dark); min-height:20px; }
+
+  /* ---- final report ---- */
+  .report-zone{ background:linear-gradient(150deg, var(--teal), var(--teal-dark)); border-radius:20px; padding:24px 22px;
+    color:#fff; margin-bottom:20px; }
+  .report-grade{ display:flex; align-items:center; gap:18px; flex-wrap:wrap; margin-bottom:16px; }
+  .grade-circle{ flex:0 0 92px; width:92px; height:92px; border-radius:50%; background:rgba(255,255,255,.14);
+    border:3px solid #fff; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .grade-circle .num{ font-family:var(--font-display); font-size:28px; font-weight:700; line-height:1; }
+  .grade-circle .den{ font-size:11px; opacity:.85; }
+  .grade-info h3{ font-family:var(--font-display); margin:0 0 4px; font-size:18px; }
+  .grade-info p{ margin:0; font-size:13.5px; opacity:.92; max-width:520px; }
+
+  .report-stats{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:18px; }
+  @media (max-width:560px){ .report-stats{ grid-template-columns:1fr 1fr; } }
+  .stat-box{ background:rgba(255,255,255,.12); border-radius:12px; padding:10px 12px; text-align:center; }
+  .stat-box .v{ font-family:var(--font-display); font-size:20px; font-weight:700; display:block; }
+  .stat-box .l{ font-size:10.5px; opacity:.85; font-weight:700; text-transform:uppercase; letter-spacing:.03em; }
+
+  .report-skills{ background:rgba(255,255,255,.1); border-radius:14px; padding:14px 16px; }
+  .skill-row{ display:flex; align-items:center; gap:10px; margin-bottom:9px; }
+  .skill-row:last-child{ margin-bottom:0; }
+  .skill-name{ font-size:12.3px; font-weight:700; flex:0 0 230px; max-width:230px; }
+  @media (max-width:640px){ .skill-name{ flex:1 1 100%; max-width:none; } .skill-row{ flex-wrap:wrap; } }
+  .skill-bar-track{ flex:1; height:9px; border-radius:5px; background:rgba(255,255,255,.25); overflow:hidden; min-width:80px; }
+  .skill-bar-fill{ height:100%; border-radius:5px; background:#fff; }
+  .skill-tag{ font-size:10.5px; font-weight:800; padding:3px 9px; border-radius:999px; flex:0 0 auto; }
+  .skill-tag.ok{ background:#fff; color:var(--teal-dark); }
+  .skill-tag.no{ background:var(--gold); color:#3d2e00; }
+
+  .report-note{ background:rgba(255,255,255,.96); color:var(--ink); border-radius:14px; padding:14px 16px; margin-top:16px; }
+  .report-note p{ margin:0; font-size:13px; font-weight:700; }
+
+  .final-actions{ display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-bottom:30px; }
+  .btn-final{ background:var(--teal-dark); color:#fff; padding:13px 26px; font-size:14.5px; }
+  .btn-reset-all{ background:#fff; color:var(--ink-soft); border:2px solid var(--line); padding:13px 26px; font-size:14.5px; }
+
+  footer{ text-align:center; font-size:12px; color:var(--ink-soft); margin-top:10px; }
 </style>
 </head>
 <body>
@@ -156,252 +187,630 @@
 
   <header>
     <div class="mascot" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none">
-        <circle cx="12" cy="12" r="9" stroke="#fff" stroke-width="2"/>
-        <path d="M9 12h6M12 9v6" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
-      </svg>
+      <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#fff" stroke-width="2"/><path d="M9 12.5l2 2 4-4.5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </div>
-    <div>
-      <p class="eyebrow">EF06CO06 · Revisão de conceitos</p>
-      <h1>Conceitos-Chave da Computação</h1>
-    </div>
+    <h1>Avaliação: Conceitos-Chave da Computação</h1>
+    <span class="status-pill">Corrigidas: <b id="doneCount">0</b>/6</span>
   </header>
 
-  <!-- ===================== FLOW DIAGRAM ===================== -->
-  <p class="section-title"><span class="num">1</span> Como os conceitos se conectam</p>
-
-  <div class="flow">
-    <div class="flow-row">
-      <div class="flow-node problem">Instância<br><span style="font-weight:600;font-size:12px;">um caso específico</span></div>
-      <div class="arrow">→</div>
-      <div class="flow-node problem">Padrão<br><span style="font-weight:600;font-size:12px;">o que se repete</span></div>
-      <div class="arrow">→</div>
-      <div class="flow-node problem">Generalização<br><span style="font-weight:600;font-size:12px;">uma regra única</span></div>
-    </div>
-
-    <p class="flow-caption">essa regra só funciona de verdade no código com a ajuda de dois ingredientes:</p>
-
-    <div class="flow-merge">
-      <div class="flow-merge-row">
-        <div class="flow-node solution">Variável<br><span style="font-weight:600;font-size:12px;">guarda o valor</span></div>
-        <div class="plus">+</div>
-        <div class="flow-node solution">Parâmetro<br><span style="font-weight:600;font-size:12px;">o usuário informa</span></div>
+  <!-- ===================== ATIVIDADE 1 — INSTÂNCIA ===================== -->
+  <div class="activity" id="act1" data-skill="Reconhecer uma instância" data-max="3">
+    <div class="activity-head">
+      <div class="a-num">1</div>
+      <div class="a-title-block">
+        <p class="a-title">Qual é o caso específico?</p>
+        <p class="a-skill">Habilidade: reconhecer uma instância</p>
       </div>
-      <div class="down-arrow">↓</div>
-      <div class="flow-node final">Algoritmo Genérico</div>
+      <span class="pill facil">Fácil</span>
     </div>
-
-    <div class="legend">
-      <span><i class="dot problem"></i> Entendendo o problema</span>
-      <span><i class="dot solution"></i> Construindo a solução</span>
+    <p class="a-instruction">Escolha a opção que mostra um caso específico (uma instância), não uma regra geral.</p>
+    <div id="act1-mount"></div>
+    <div class="a-footer">
+      <span class="a-result" id="act1-result"></span>
+      <button class="action btn-check" id="act1-check">Corrigir atividade</button>
     </div>
   </div>
 
-  <!-- ===================== FLASHCARDS ===================== -->
-  <p class="section-title"><span class="num">2</span> Vire as fichas e leia a definição</p>
-
-  <div class="cards-grid" id="cardsGrid">
-
-    <div class="card-scene"><div class="card problem" tabindex="0" role="button">
-      <div class="face front">
-        <span class="card-tag">Entendendo o problema</span>
-        <span class="card-term">Instância</span>
-        <span class="card-hint">toque para ver a definição</span>
+  <!-- ===================== ATIVIDADE 2 — PADRÃO ===================== -->
+  <div class="activity" id="act2" data-skill="Identificar um padrão" data-max="4">
+    <div class="activity-head">
+      <div class="a-num">2</div>
+      <div class="a-title-block">
+        <p class="a-title">Verdadeiro ou falso?</p>
+        <p class="a-skill">Habilidade: identificar um padrão</p>
       </div>
-      <div class="face back">
-        <p class="def">É um caso real, específico e com números fixos de um problema.</p>
-        <p class="ex"><b>Exemplo:</b> fazer um bolo para exatamente 4 pessoas, usando 2 xícaras de farinha.</p>
-      </div>
-    </div></div>
-
-    <div class="card-scene"><div class="card solution" tabindex="0" role="button">
-      <div class="face front">
-        <span class="card-tag">Construindo a solução</span>
-        <span class="card-term">Variável</span>
-        <span class="card-hint">toque para ver a definição</span>
-      </div>
-      <div class="face back">
-        <p class="def">É uma caixinha na memória do computador com um nome. O valor dentro dela pode mudar.</p>
-        <p class="ex"><b>Exemplo:</b> a caixinha <b>quantidade_pessoas</b> guarda 4 hoje e pode guardar 12 amanhã.</p>
-      </div>
-    </div></div>
-
-    <div class="card-scene"><div class="card problem" tabindex="0" role="button">
-      <div class="face front">
-        <span class="card-tag">Entendendo o problema</span>
-        <span class="card-term">Padrão</span>
-        <span class="card-hint">toque para ver a definição</span>
-      </div>
-      <div class="face back">
-        <p class="def">É descobrir o que é igual e o que é diferente em vários casos parecidos.</p>
-        <p class="ex"><b>Exemplo:</b> em receitas para 4, 8 e 12 pessoas, o modo de preparo é igual; só a quantidade muda.</p>
-      </div>
-    </div></div>
-
-    <div class="card-scene"><div class="card solution" tabindex="0" role="button">
-      <div class="face front">
-        <span class="card-tag">Construindo a solução</span>
-        <span class="card-term">Parâmetro</span>
-        <span class="card-hint">toque para ver a definição</span>
-      </div>
-      <div class="face back">
-        <p class="def">É o dado que o usuário digita quando o programa faz uma pergunta.</p>
-        <p class="ex"><b>Exemplo:</b> o programa pergunta "Quantas pessoas?" e você digita 8 — esse 8 é o parâmetro.</p>
-      </div>
-    </div></div>
-
-    <div class="card-scene"><div class="card problem" tabindex="0" role="button">
-      <div class="face front">
-        <span class="card-tag">Entendendo o problema</span>
-        <span class="card-term">Generalização</span>
-        <span class="card-hint">toque para ver a definição</span>
-      </div>
-      <div class="face back">
-        <p class="def">É criar uma regra única que resolve todos os casos de uma vez.</p>
-        <p class="ex"><b>Exemplo:</b> uma única receita que funciona para qualquer número de pessoas digitado.</p>
-      </div>
-    </div></div>
-
-    <div class="card-scene"><div class="card solution" tabindex="0" role="button">
-      <div class="face front">
-        <span class="card-tag">Construindo a solução</span>
-        <span class="card-term">Algoritmo Genérico</span>
-        <span class="card-hint">toque para ver a definição</span>
-      </div>
-      <div class="face back">
-        <p class="def">É um passo a passo que usa variáveis no lugar de números fixos para resolver qualquer situação.</p>
-        <p class="ex"><b>Exemplo:</b> um algoritmo de receita que calcula os ingredientes para qualquer quantidade de pessoas.</p>
-      </div>
-    </div></div>
-
-  </div>
-
-  <!-- ===================== QUIZ ===================== -->
-  <p class="section-title"><span class="num">3</span> Desafio rápido</p>
-
-  <div class="quiz" id="quiz">
-
-    <div class="quiz-item" data-answer="Instância">
-      <p class="quiz-text">1. Calcular o troco de uma compra de R$ 7,00, paga com uma nota de R$ 10,00, é um exemplo de
-        <select class="blank">
-          <option value="">selecione...</option>
-        </select>.
-      </p>
-      <p class="feedback-line"></p>
+      <span class="pill facil">Fácil</span>
     </div>
-
-    <div class="quiz-item" data-answer="Padrão">
-      <p class="quiz-text">2. Perceber que, em três receitas diferentes, o modo de preparo é sempre igual e só a quantidade de ingredientes muda é encontrar um
-        <select class="blank">
-          <option value="">selecione...</option>
-        </select>.
-      </p>
-      <p class="feedback-line"></p>
-    </div>
-
-    <div class="quiz-item" data-answer="Generalização">
-      <p class="quiz-text">3. Criar uma única fórmula que calcula o troco para qualquer valor de compra e qualquer valor pago é fazer uma
-        <select class="blank">
-          <option value="">selecione...</option>
-        </select>.
-      </p>
-      <p class="feedback-line"></p>
-    </div>
-
-    <div class="quiz-item" data-answer="Variável">
-      <p class="quiz-text">4. A caixinha chamada <b>salario</b>, que guarda R$ 1.200 em um mês e R$ 1.500 em outro, é uma
-        <select class="blank">
-          <option value="">selecione...</option>
-        </select>.
-      </p>
-      <p class="feedback-line"></p>
-    </div>
-
-    <div class="quiz-item" data-answer="Parâmetro">
-      <p class="quiz-text">5. Quando o programa pergunta "Qual é o valor pago?" e o usuário responde 15, o número 15 digitado é um
-        <select class="blank">
-          <option value="">selecione...</option>
-        </select>.
-      </p>
-      <p class="feedback-line"></p>
-    </div>
-
-    <div class="quiz-item" data-answer="Algoritmo Genérico">
-      <p class="quiz-text">6. Um passo a passo que calcula o troco de qualquer compra, usando variáveis no lugar de números fixos, é um
-        <select class="blank">
-          <option value="">selecione...</option>
-        </select>.
-      </p>
-      <p class="feedback-line"></p>
-    </div>
-
-    <div class="quiz-actions">
-      <span class="score" id="scoreLabel">Nota: — / 10</span>
-      <div style="display:flex; gap:10px;">
-        <button class="action btn-reset" id="quizReset">Tentar de novo</button>
-        <button class="action btn-check" id="quizCheck">Verificar respostas</button>
-      </div>
+    <p class="a-instruction">Leia cada frase sobre padrões e marque Verdadeiro ou Falso.</p>
+    <div id="act2-mount"></div>
+    <div class="a-footer">
+      <span class="a-result" id="act2-result"></span>
+      <button class="action btn-check" id="act2-check">Corrigir atividade</button>
     </div>
   </div>
 
-  <footer>Plano de Aula — Computação BNCC — 6º Ano · EF06CO06 · Conceitos-chave</footer>
+  <!-- ===================== ATIVIDADE 3 — GENERALIZAÇÃO ===================== -->
+  <div class="activity" id="act3" data-skill="Construir uma generalização" data-max="2">
+    <div class="activity-head">
+      <div class="a-num">3</div>
+      <div class="a-title-block">
+        <p class="a-title">Relacione cada situação à regra geral certa</p>
+        <p class="a-skill">Habilidade: construir uma generalização</p>
+      </div>
+      <span class="pill medio">Médio</span>
+    </div>
+    <p class="a-instruction">Para cada situação, selecione a regra que resolve <b>todos</b> os casos parecidos.</p>
+    <div id="act3-mount"></div>
+    <div class="a-footer">
+      <span class="a-result" id="act3-result"></span>
+      <button class="action btn-check" id="act3-check">Corrigir atividade</button>
+    </div>
+  </div>
+
+  <!-- ===================== ATIVIDADE 4 — VARIÁVEL ===================== -->
+  <div class="activity" id="act4" data-skill="Compreender o conceito de variável" data-max="1">
+    <div class="activity-head">
+      <div class="a-num">4</div>
+      <div class="a-title-block">
+        <p class="a-title">Jogo da memória: caixinha e valor</p>
+        <p class="a-skill">Habilidade: compreender o conceito de variável</p>
+      </div>
+      <span class="pill medio">Médio</span>
+    </div>
+    <p class="a-instruction">Encontre o par entre o nome da variável e o valor que ela guarda agora.</p>
+    <div id="act4-mount"></div>
+    <p class="mem-status" id="act4-status">Pares encontrados: 0/4 · Tentativas erradas: 0</p>
+    <div class="a-footer">
+      <span class="a-result" id="act4-result"></span>
+      <span></span>
+    </div>
+  </div>
+
+  <!-- ===================== ATIVIDADE 5 — PARÂMETRO ===================== -->
+  <div class="activity" id="act5" data-skill="Compreender o conceito de parâmetro" data-max="4">
+    <div class="activity-head">
+      <div class="a-num">5</div>
+      <div class="a-title-block">
+        <p class="a-title">Coloque a ordem certa das etapas</p>
+        <p class="a-skill">Habilidade: compreender o conceito de parâmetro</p>
+      </div>
+      <span class="pill dificil">Difícil</span>
+    </div>
+    <p class="a-instruction">Numere de 1 a 4 a ordem em que cada etapa acontece no programa.</p>
+    <div id="act5-mount"></div>
+    <div class="a-footer">
+      <span class="a-result" id="act5-result"></span>
+      <button class="action btn-check" id="act5-check">Corrigir atividade</button>
+    </div>
+  </div>
+
+  <!-- ===================== ATIVIDADE 6 — ALGORITMO GENÉRICO ===================== -->
+  <div class="activity" id="act6" data-skill="Entender um algoritmo genérico" data-max="2">
+    <div class="activity-head">
+      <div class="a-num">6</div>
+      <div class="a-title-block">
+        <p class="a-title">Simulador: calculadora de troco genérica</p>
+        <p class="a-skill">Habilidade: entender um algoritmo genérico</p>
+      </div>
+      <span class="pill dificil">Difícil</span>
+    </div>
+    <p class="a-instruction">Teste o simulador com dois valores diferentes e depois responda às perguntas.</p>
+
+    <div class="sim-box">
+      <div class="sim-row">
+        <div class="sim-field">
+          <label for="simCompra">Valor da compra (R$)</label>
+          <input type="number" id="simCompra" min="0" step="0.01" placeholder="Ex: 7">
+        </div>
+        <div class="sim-field">
+          <label for="simPago">Valor pago (R$)</label>
+          <input type="number" id="simPago" min="0" step="0.01" placeholder="Ex: 10">
+        </div>
+      </div>
+      <button class="action sim-btn" id="simBtn">Calcular troco</button>
+      <p class="sim-output" id="simOutput"></p>
+    </div>
+
+    <div id="act6-mount"></div>
+    <div class="a-footer">
+      <span class="a-result" id="act6-result"></span>
+      <button class="action btn-check" id="act6-check">Corrigir atividade</button>
+    </div>
+  </div>
+
+  <!-- ===================== RELATÓRIO FINAL ===================== -->
+  <div class="report-zone" id="reportZone" style="display:none;">
+    <div class="report-grade">
+      <div class="grade-circle">
+        <span class="num" id="reportNota">0,0</span>
+        <span class="den">de 10</span>
+      </div>
+      <div class="grade-info">
+        <h3 id="reportTitulo">Resultado</h3>
+        <p id="reportMsg"></p>
+      </div>
+    </div>
+    <div class="report-stats">
+      <div class="stat-box"><span class="v" id="reportAcertos">0</span><span class="l">Acertos</span></div>
+      <div class="stat-box"><span class="v" id="reportErros">0</span><span class="l">Erros</span></div>
+      <div class="stat-box"><span class="v" id="reportPct">0%</span><span class="l">Aproveitamento</span></div>
+    </div>
+    <div class="report-skills" id="reportSkills"></div>
+    <div class="report-note">
+      <p id="reportNote"></p>
+    </div>
+  </div>
+
+  <div class="final-actions">
+    <button class="action btn-final" id="finalBtn">📊 Calcular resultado final</button>
+    <button class="action btn-reset-all" id="resetAllBtn">🔁 Jogar novamente</button>
+  </div>
+
+  <footer>Profª Adriana Bett Terebinto | Atividade Pedagógica</footer>
 </div>
 
 <script>
-  // ---- flashcards ----
-  document.querySelectorAll('.card').forEach(card => {
-    card.addEventListener('click', () => card.classList.toggle('flipped'));
-    card.addEventListener('keydown', e => {
-      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); card.classList.toggle('flipped'); }
-    });
-  });
+/* ===================== UTIL ===================== */
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
 
-  // ---- quiz ----
-  const TERMS = ["Instância", "Padrão", "Generalização", "Variável", "Parâmetro", "Algoritmo Genérico"];
-  const selects = document.querySelectorAll('select.blank');
-  selects.forEach(sel => {
-    TERMS.forEach(term => {
-      const opt = document.createElement('option');
-      opt.value = term; opt.textContent = term;
-      sel.appendChild(opt);
-    });
-  });
+/* state shared across activities, read by the final report */
+const STATE = {
+  act1:{earned:null,max:3,skill:"Reconhecer uma instância"},
+  act2:{earned:null,max:4,skill:"Identificar um padrão"},
+  act3:{earned:null,max:2,skill:"Construir uma generalização"},
+  act4:{earned:null,max:1,skill:"Compreender o conceito de variável"},
+  act5:{earned:null,max:4,skill:"Compreender o conceito de parâmetro"},
+  act6:{earned:null,max:2,skill:"Entender um algoritmo genérico"},
+};
 
-  document.getElementById('quizCheck').addEventListener('click', () => {
-    let score = 0;
-    document.querySelectorAll('.quiz-item').forEach(item => {
-      const answer = item.dataset.answer;
-      const sel = item.querySelector('select.blank');
-      const fb = item.querySelector('.feedback-line');
-      sel.classList.remove('correct','wrong');
-      if(sel.value === answer){
-        sel.classList.add('correct');
-        fb.textContent = 'Isso! Resposta certa.';
-        fb.className = 'feedback-line show ok';
-        score++;
-      } else if (sel.value === '') {
-        fb.textContent = 'Escolha uma opção antes de verificar.';
-        fb.className = 'feedback-line show no';
-      } else {
-        sel.classList.add('wrong');
-        fb.textContent = 'Quase! A resposta certa é "' + answer + '".';
-        fb.className = 'feedback-line show no';
+function updateDoneCount(){
+  const done = Object.values(STATE).filter(a=>a.earned!==null).length;
+  document.getElementById('doneCount').textContent = done;
+}
+
+/* ===================== ATIVIDADE 1 — MÚLTIPLA ESCOLHA ===================== */
+const Q1_DATA = [
+  { icon:"🎂", text:"Qual frase descreve uma instância do problema \"fazer um bolo\"?",
+    options:[
+      {t:"Fazer um bolo para 6 pessoas usando 3 xícaras de farinha.", ok:true},
+      {t:"Fazer bolo para qualquer quantidade de pessoas.", ok:false},
+      {t:"Bolos sempre precisam de farinha.", ok:false},
+      {t:"A receita pode usar variáveis para se ajustar.", ok:false},
+    ]},
+  { icon:"💰", text:"Qual situação é uma instância do problema \"calcular troco\"?",
+    options:[
+      {t:"Toda compra tem um valor pago e um valor da compra.", ok:false},
+      {t:"Pagar R$ 10,00 por uma compra de R$ 7,00.", ok:true},
+      {t:"Um algoritmo que calcula troco para qualquer valor.", ok:false},
+      {t:"O troco muda dependendo dos valores usados.", ok:false},
+    ]},
+  { icon:"🎮", text:"Qual exemplo é uma instância do problema \"comprar um item em um jogo\"?",
+    options:[
+      {t:"Comprar uma espada por 50 moedas tendo 80 moedas.", ok:true},
+      {t:"O preço do item pode ser qualquer número.", ok:false},
+      {t:"Sempre que você compra algo, suas moedas diminuem.", ok:false},
+      {t:"Um programa calcula se você pode comprar qualquer item.", ok:false},
+    ]},
+];
+
+function renderMC(mountId, data, storeKey){
+  const mount = document.getElementById(mountId);
+  mount.innerHTML = "";
+  const order = shuffle(data.map((_,i)=>i));
+  const answers = new Array(data.length).fill(null);
+  order.forEach(qi => {
+    const q = data[qi];
+    const optOrder = shuffle(q.options.map((_,i)=>i));
+    const qDiv = document.createElement('div');
+    qDiv.className = 'mc-q';
+    qDiv.dataset.qi = qi;
+    const head = document.createElement('div');
+    head.className = 'mc-q-head';
+    head.innerHTML = `<div class="mc-icon">${q.icon}</div><p class="mc-q-text">${q.text}</p>`;
+    qDiv.appendChild(head);
+    const optsDiv = document.createElement('div');
+    optsDiv.className = 'mc-options';
+    optOrder.forEach(oi => {
+      const btn = document.createElement('button');
+      btn.className = 'opt-btn';
+      btn.type = 'button';
+      btn.textContent = q.options[oi].t;
+      btn.dataset.oi = oi;
+      btn.addEventListener('click', () => {
+        if(btn.disabled) return;
+        optsDiv.querySelectorAll('.opt-btn').forEach(b=>b.classList.remove('selected'));
+        btn.classList.add('selected');
+        answers[qi] = oi;
+      });
+      optsDiv.appendChild(btn);
+    });
+    qDiv.appendChild(optsDiv);
+    mount.appendChild(qDiv);
+  });
+  return {
+    check(){
+      let earned = 0;
+      data.forEach((q,qi) => {
+        const qDiv = mount.querySelector(`.mc-q[data-qi="${qi}"]`);
+        const correctOi = q.options.findIndex(o=>o.ok);
+        qDiv.querySelectorAll('.opt-btn').forEach(b=>{
+          b.disabled = true;
+          const oi = Number(b.dataset.oi);
+          if(oi === correctOi) b.classList.add('correct');
+          else if(answers[qi]===oi) b.classList.add('wrong');
+        });
+        if(answers[qi] === correctOi) earned++;
+      });
+      STATE[storeKey].earned = earned;
+      updateDoneCount();
+      return earned;
+    }
+  };
+}
+
+/* ===================== ATIVIDADE 2 — VERDADEIRO/FALSO ===================== */
+const TF_DATA = [
+  { t:"Em receitas de bolo para 4, 8 ou 12 pessoas, o jeito de preparar é sempre igual; só a quantidade de ingredientes muda.", ok:true },
+  { t:"Encontrar um padrão é descobrir só o que é diferente entre os casos, sem olhar o que é igual.", ok:false },
+  { t:"Calcular o troco de R$ 2,00 e de R$ 50,00 segue o mesmo processo, mudando apenas os números.", ok:true },
+  { t:"Cada vez que jogamos um jogo diferente, o padrão muda completamente, mesmo que as regras sejam as mesmas.", ok:false },
+];
+
+let TF_CTRL;
+function renderTF(){
+  const mount = document.getElementById('act2-mount');
+  mount.innerHTML = "";
+  const order = shuffle(TF_DATA.map((_,i)=>i));
+  const answers = new Array(TF_DATA.length).fill(null);
+  order.forEach(i => {
+    const item = TF_DATA[i];
+    const row = document.createElement('div');
+    row.className = 'tf-item';
+    row.dataset.i = i;
+    row.innerHTML = `<span class="tf-text">${item.t}</span>
+      <div class="tf-buttons">
+        <button type="button" class="tf-btn" data-v="true">Verdadeiro</button>
+        <button type="button" class="tf-btn" data-v="false">Falso</button>
+      </div>`;
+    row.querySelectorAll('.tf-btn').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        if(btn.disabled) return;
+        row.querySelectorAll('.tf-btn').forEach(b=>b.classList.remove('selected'));
+        btn.classList.add('selected');
+        answers[i] = (btn.dataset.v === 'true');
+      });
+    });
+    mount.appendChild(row);
+  });
+  return {
+    check(){
+      let earned = 0;
+      TF_DATA.forEach((item,i)=>{
+        const row = mount.querySelector(`.tf-item[data-i="${i}"]`);
+        row.querySelectorAll('.tf-btn').forEach(b=>{
+          b.disabled = true;
+          const v = (b.dataset.v === 'true');
+          if(v === item.ok) b.classList.add('correct');
+          else if(answers[i]===v) b.classList.add('wrong');
+        });
+        if(answers[i] === item.ok) earned++;
+      });
+      STATE.act2.earned = earned;
+      updateDoneCount();
+      return earned;
+    }
+  };
+}
+
+/* ===================== ATIVIDADE 3 — RELACIONAR COLUNAS ===================== */
+const RULES = [
+  "Multiplicar a quantidade de cada ingrediente pelo número de pessoas desejado.",
+  "Subtrair o valor da compra do valor pago, para qualquer valor.",
+  "Usar sempre a mesma quantidade de ingredientes, não importa quantas pessoas.",
+];
+const MATCH_DATA = [
+  { left:"Receita de bolo para 4, 8 ou qualquer número de pessoas", correct:0 },
+  { left:"Troco de qualquer valor pago e qualquer valor de compra", correct:1 },
+];
+
+function renderMatch(){
+  const mount = document.getElementById('act3-mount');
+  mount.innerHTML = "";
+  MATCH_DATA.forEach((item,i)=>{
+    const div = document.createElement('div');
+    div.className = 'match-item';
+    div.dataset.i = i;
+    const optOrder = shuffle(RULES.map((_,idx)=>idx));
+    let optsHtml = `<option value="">selecione a regra...</option>`;
+    optOrder.forEach(idx => optsHtml += `<option value="${idx}">${RULES[idx]}</option>`);
+    div.innerHTML = `<div class="match-left">${item.left}</div>
+      <select class="match-select">${optsHtml}</select>`;
+    mount.appendChild(div);
+  });
+  return {
+    check(){
+      let earned = 0;
+      MATCH_DATA.forEach((item,i)=>{
+        const div = mount.querySelector(`.match-item[data-i="${i}"]`);
+        const sel = div.querySelector('select');
+        sel.disabled = true;
+        if(Number(sel.value) === item.correct){ sel.classList.add('correct'); earned++; }
+        else sel.classList.add('wrong');
+      });
+      STATE.act3.earned = earned;
+      updateDoneCount();
+      return earned;
+    }
+  };
+}
+
+/* ===================== ATIVIDADE 4 — JOGO DA MEMÓRIA ===================== */
+const MEM_PAIRS = [
+  { a:"idade", b:"11 anos" },
+  { a:"preco", b:"R$ 7,00" },
+  { a:"quantidade_pessoas", b:"8 pessoas" },
+  { a:"vidas_jogo", b:"3 vidas" },
+];
+
+function renderMemory(){
+  const mount = document.getElementById('act4-mount');
+  mount.innerHTML = "";
+  const statusEl = document.getElementById('act4-status');
+  const resultEl = document.getElementById('act4-result');
+  resultEl.classList.remove('show');
+
+  let cards = [];
+  MEM_PAIRS.forEach((p,idx)=>{
+    cards.push({pairId:idx, label:p.a});
+    cards.push({pairId:idx, label:p.b});
+  });
+  cards = shuffle(cards);
+
+  const grid = document.createElement('div');
+  grid.className = 'memory-grid';
+  let flipped = [];
+  let matchedCount = 0;
+  let wrongAttempts = 0;
+  let lock = false;
+
+  cards.forEach((c, idx) => {
+    const card = document.createElement('div');
+    card.className = 'mem-card hidden-face';
+    card.dataset.idx = idx;
+    grid.appendChild(card);
+
+    card.addEventListener('click', () => {
+      if(lock || card.classList.contains('matched') || card.classList.contains('flipped-open')) return;
+      card.classList.remove('hidden-face');
+      card.classList.add('flipped-open');
+      card.textContent = c.label;
+      flipped.push({idx, card});
+      if(flipped.length === 2){
+        lock = true;
+        const [f1, f2] = flipped;
+        if(cards[f1.idx].pairId === cards[f2.idx].pairId){
+          f1.card.classList.add('matched');
+          f2.card.classList.add('matched');
+          matchedCount++;
+          flipped = [];
+          lock = false;
+          statusEl.textContent = `Pares encontrados: ${matchedCount}/4 · Tentativas erradas: ${wrongAttempts}`;
+          if(matchedCount === MEM_PAIRS.length){
+            const earned = (wrongAttempts <= 4) ? 1 : 0;
+            STATE.act4.earned = earned;
+            updateDoneCount();
+            resultEl.textContent = `Concluído! Pontos: ${earned}/1`;
+            resultEl.classList.add('show');
+          }
+        } else {
+          wrongAttempts++;
+          f1.card.classList.add('mismatch');
+          f2.card.classList.add('mismatch');
+          statusEl.textContent = `Pares encontrados: ${matchedCount}/4 · Tentativas erradas: ${wrongAttempts}`;
+          setTimeout(()=>{
+            [f1,f2].forEach(f=>{
+              f.card.classList.remove('flipped-open','mismatch');
+              f.card.classList.add('hidden-face');
+              f.card.textContent = '';
+            });
+            flipped = [];
+            lock = false;
+          }, 750);
+        }
       }
     });
-    const nota = (score / 6 * 10).toFixed(1).replace('.', ',');
-    document.getElementById('scoreLabel').textContent = 'Nota: ' + nota + ' / 10';
   });
 
-  document.getElementById('quizReset').addEventListener('click', () => {
-    document.querySelectorAll('.quiz-item').forEach(item => {
-      const sel = item.querySelector('select.blank');
-      const fb = item.querySelector('.feedback-line');
-      sel.value = '';
-      sel.classList.remove('correct','wrong');
-      fb.className = 'feedback-line';
-    });
-    document.getElementById('scoreLabel').textContent = 'Nota: — / 10';
+  mount.appendChild(grid);
+  statusEl.textContent = `Pares encontrados: 0/4 · Tentativas erradas: 0`;
+}
+
+/* ===================== ATIVIDADE 5 — ORDENAR ETAPAS ===================== */
+const ORDER_DATA = [
+  { t:"O programa faz uma pergunta ao usuário.", pos:1 },
+  { t:"O usuário digita um valor (o parâmetro).", pos:2 },
+  { t:"O programa guarda esse valor em uma variável.", pos:3 },
+  { t:"O programa usa o valor guardado para calcular o resultado.", pos:4 },
+];
+
+function renderOrder(){
+  const mount = document.getElementById('act5-mount');
+  mount.innerHTML = "";
+  const order = shuffle(ORDER_DATA.map((_,i)=>i));
+  order.forEach(i=>{
+    const item = ORDER_DATA[i];
+    const row = document.createElement('div');
+    row.className = 'order-item';
+    row.dataset.i = i;
+    let optsHtml = `<option value="">—</option>`;
+    for(let n=1;n<=4;n++) optsHtml += `<option value="${n}">${n}ª</option>`;
+    row.innerHTML = `<span class="order-text">${item.t}</span><select class="pos-select">${optsHtml}</select>`;
+    mount.appendChild(row);
   });
+  return {
+    check(){
+      let earned = 0;
+      ORDER_DATA.forEach((item,i)=>{
+        const row = mount.querySelector(`.order-item[data-i="${i}"]`);
+        const sel = row.querySelector('select');
+        sel.disabled = true;
+        if(Number(sel.value) === item.pos){ sel.classList.add('correct'); earned++; }
+        else sel.classList.add('wrong');
+      });
+      STATE.act5.earned = earned;
+      updateDoneCount();
+      return earned;
+    }
+  };
+}
+
+/* ===================== ATIVIDADE 6 — SIMULADOR + QUIZ ===================== */
+const Q6_DATA = [
+  { icon:"⚙️", text:"O que torna esse algoritmo genérico?",
+    options:[
+      {t:"Ele funciona só para valores pequenos.", ok:false},
+      {t:"Ele usa variáveis no lugar de números fixos, funcionando para qualquer valor.", ok:true},
+      {t:"Ele sempre dá o mesmo resultado.", ok:false},
+      {t:"Ele não precisa de nenhum dado de entrada.", ok:false},
+    ]},
+  { icon:"🔁", text:"Se você mudar o valor pago, o algoritmo (passo a passo) precisa ser reescrito?",
+    options:[
+      {t:"Sim, precisa ser todo refeito.", ok:false},
+      {t:"Não, o mesmo algoritmo funciona; só muda o valor guardado nas variáveis.", ok:true},
+      {t:"Sim, mas só o primeiro passo muda.", ok:false},
+      {t:"Não é possível mudar o valor pago.", ok:false},
+    ]},
+];
+
+document.getElementById('simBtn').addEventListener('click', ()=>{
+  const compra = parseFloat(document.getElementById('simCompra').value);
+  const pago = parseFloat(document.getElementById('simPago').value);
+  const out = document.getElementById('simOutput');
+  if(isNaN(compra) || isNaN(pago)){ out.textContent = "Digite os dois valores para calcular."; return; }
+  if(pago < compra){ out.textContent = "Valor pago insuficiente para essa compra."; return; }
+  const troco = (pago - compra).toFixed(2).replace('.', ',');
+  out.textContent = `Troco: R$ ${troco}`;
+});
+
+/* ===================== CONTROLLERS ===================== */
+let CTRL = {};
+
+function buildAll(){
+  CTRL.act1 = renderMC('act1-mount', Q1_DATA, 'act1');
+  CTRL.act2 = renderTF();
+  CTRL.act3 = renderMatch();
+  renderMemory();
+  CTRL.act5 = renderOrder();
+  CTRL.act6 = renderMC('act6-mount', Q6_DATA, 'act6');
+
+  document.getElementById('simCompra').value = '';
+  document.getElementById('simPago').value = '';
+  document.getElementById('simOutput').textContent = '';
+
+  Object.keys(STATE).forEach(k=>STATE[k].earned=null);
+  ['act1-result','act2-result','act3-result','act5-result','act6-result'].forEach(id=>{
+    const el = document.getElementById(id); el.textContent=''; el.classList.remove('show');
+  });
+  document.getElementById('act4-result').classList.remove('show');
+  ['act1-check','act2-check','act3-check','act5-check','act6-check'].forEach(id=>{
+    document.getElementById(id).disabled = false;
+  });
+  document.getElementById('reportZone').style.display = 'none';
+  updateDoneCount();
+}
+
+document.getElementById('act1-check').addEventListener('click', (e)=>{
+  const earned = CTRL.act1.check();
+  document.getElementById('act1-result').textContent = `Pontos: ${earned}/3`;
+  document.getElementById('act1-result').classList.add('show');
+  e.target.disabled = true;
+});
+document.getElementById('act2-check').addEventListener('click', (e)=>{
+  const earned = CTRL.act2.check();
+  document.getElementById('act2-result').textContent = `Pontos: ${earned}/4`;
+  document.getElementById('act2-result').classList.add('show');
+  e.target.disabled = true;
+});
+document.getElementById('act3-check').addEventListener('click', (e)=>{
+  const earned = CTRL.act3.check();
+  document.getElementById('act3-result').textContent = `Pontos: ${earned}/2`;
+  document.getElementById('act3-result').classList.add('show');
+  e.target.disabled = true;
+});
+document.getElementById('act5-check').addEventListener('click', (e)=>{
+  const earned = CTRL.act5.check();
+  document.getElementById('act5-result').textContent = `Pontos: ${earned}/4`;
+  document.getElementById('act5-result').classList.add('show');
+  e.target.disabled = true;
+});
+document.getElementById('act6-check').addEventListener('click', (e)=>{
+  const earned = CTRL.act6.check();
+  document.getElementById('act6-result').textContent = `Pontos: ${earned}/2`;
+  document.getElementById('act6-result').classList.add('show');
+  e.target.disabled = true;
+});
+
+/* ===================== RELATÓRIO FINAL ===================== */
+document.getElementById('finalBtn').addEventListener('click', ()=>{
+  let totalEarned = 0, totalMax = 0;
+  const skillRows = [];
+  Object.values(STATE).forEach(a=>{
+    const e = a.earned===null ? 0 : a.earned;
+    totalEarned += e; totalMax += a.max;
+    skillRows.push({ skill:a.skill, earned:e, max:a.max });
+  });
+
+  const nota = (totalEarned/totalMax*10);
+  const notaFmt = nota.toFixed(1).replace('.', ',');
+  const pct = Math.round(totalEarned/totalMax*100);
+  const erros = totalMax - totalEarned;
+
+  let titulo, msg;
+  if(nota >= 9){ titulo = "Excelente domínio do conteúdo!"; msg = "Você demonstrou excelente domínio dos conceitos-chave da Computação."; }
+  else if(nota >= 7){ titulo = "Bom domínio do conteúdo"; msg = "Você demonstrou bom domínio dos conceitos-chave da Computação."; }
+  else if(nota >= 5){ titulo = "Domínio parcial"; msg = "Você entendeu parte dos conceitos. Recomenda-se revisar o conteúdo."; }
+  else { titulo = "Precisa de reforço"; msg = "É necessário reforço e retomada do conteúdo antes de seguir em frente."; }
+
+  document.getElementById('reportNota').textContent = notaFmt;
+  document.getElementById('reportTitulo').textContent = titulo;
+  document.getElementById('reportMsg').textContent = msg;
+  document.getElementById('reportAcertos').textContent = totalEarned;
+  document.getElementById('reportErros').textContent = erros;
+  document.getElementById('reportPct').textContent = pct + '%';
+
+  const skillsEl = document.getElementById('reportSkills');
+  skillsEl.innerHTML = '';
+  const dominadas = [], retomar = [];
+  skillRows.forEach(s=>{
+    const ratio = s.earned / s.max;
+    const ok = ratio >= 0.6;
+    if(ok) dominadas.push(s.skill); else retomar.push(s.skill);
+    const row = document.createElement('div');
+    row.className = 'skill-row';
+    row.innerHTML = `
+      <span class="skill-name">${s.skill}</span>
+      <div class="skill-bar-track"><div class="skill-bar-fill" style="width:${Math.round(ratio*100)}%"></div></div>
+      <span class="skill-tag ${ok?'ok':'no'}">${ok ? 'Dominada' : 'Retomar'}</span>`;
+    skillsEl.appendChild(row);
+  });
+
+  const noteEl = document.getElementById('reportNote');
+  noteEl.innerHTML = `<b>Habilidades dominadas:</b> ${dominadas.length? dominadas.join(', ') : 'nenhuma ainda'}.<br><b>Habilidades a retomar:</b> ${retomar.length? retomar.join(', ') : 'nenhuma 🎉'}.`;
+
+  document.getElementById('reportZone').style.display = 'block';
+  document.getElementById('reportZone').scrollIntoView({behavior:'smooth', block:'start'});
+});
+
+document.getElementById('resetAllBtn').addEventListener('click', buildAll);
+
+buildAll();
 </script>
 </body>
 </html>
