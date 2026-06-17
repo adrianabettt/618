@@ -1,1 +1,407 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conceitos-Chave — Computação</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FAF5EC;
+    --paper:#FFFFFF;
+    --ink:#22303C;
+    --ink-soft:#5B6B77;
+    --teal:#127A77;
+    --teal-dark:#0B5A58;
+    --teal-bg:#EAF6F4;
+    --coral:#FF7A50;
+    --coral-dark:#E4602F;
+    --coral-bg:#FFEFE6;
+    --gold:#FFC23C;
+    --line:#E4DCCB;
+  }
+  *{ box-sizing:border-box; }
+  body{
+    margin:0;
+    font-family:'Nunito', sans-serif;
+    background:
+      radial-gradient(circle at 10% 6%, #EAF4F2 0%, transparent 45%),
+      radial-gradient(circle at 95% 14%, #FFEFE2 0%, transparent 40%),
+      var(--cream);
+    color:var(--ink);
+    padding: 28px 16px 60px;
+  }
+  .wrap{ max-width: 920px; margin:0 auto; }
 
+  /* ---- header ---- */
+  header{ display:flex; align-items:flex-start; gap:18px; margin-bottom:24px; }
+  .mascot{
+    flex:0 0 64px; width:64px; height:64px; border-radius:18px;
+    background:linear-gradient(155deg, var(--teal), var(--teal-dark));
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 6px 0 rgba(11,90,88,.25);
+  }
+  .mascot svg{ width:34px; height:34px; }
+  .eyebrow{ font-weight:800; letter-spacing:.08em; text-transform:uppercase; font-size:12px; color:var(--coral-dark); margin:0 0 4px; }
+  h1{ font-family:'Baloo 2', sans-serif; font-size:clamp(24px,5vw,32px); margin:0 0 6px; color:var(--teal-dark); line-height:1.15; }
+  .sub{ margin:0; color:var(--ink-soft); font-size:15px; font-weight:600; }
+
+  .section-title{
+    font-family:'Baloo 2', sans-serif; font-size:18px; color:var(--teal-dark);
+    margin:34px 0 6px; display:flex; align-items:center; gap:8px;
+  }
+  .section-title .num{
+    width:26px; height:26px; border-radius:50%; background:var(--teal); color:#fff;
+    font-size:13px; font-weight:800; display:flex; align-items:center; justify-content:center; flex:0 0 auto;
+  }
+  .section-help{ margin:0 0 18px; font-size:14px; color:var(--ink-soft); font-weight:600; }
+
+  /* ---- flow diagram ---- */
+  .flow{
+    background:var(--paper); border:2px solid var(--line); border-radius:18px;
+    padding:26px 22px 30px;
+  }
+  .flow-row{ display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap; }
+  .flow-node{
+    font-family:'Baloo 2'; font-weight:700; font-size:14.5px; text-align:center;
+    padding:14px 16px; border-radius:12px; min-width:128px; line-height:1.25;
+  }
+  .flow-node.problem{ background:var(--teal-bg); color:var(--teal-dark); border:2px solid var(--teal); }
+  .flow-node.solution{ background:var(--coral-bg); color:var(--coral-dark); border:2px solid var(--coral); }
+  .flow-node.final{ background:linear-gradient(135deg, var(--teal), var(--teal-dark)); color:#fff; border:none; min-width:200px; font-size:16px; }
+  .arrow{ font-size:22px; color:var(--ink-soft); flex:0 0 auto; }
+  .flow-caption{
+    text-align:center; font-size:13px; font-weight:700; color:var(--ink-soft);
+    margin:22px 0 14px;
+  }
+  .flow-merge{ display:flex; flex-direction:column; align-items:center; gap:14px; }
+  .flow-merge-row{ display:flex; gap:14px; align-items:center; justify-content:center; flex-wrap:wrap; }
+  .plus{ font-family:'Baloo 2'; font-size:20px; color:var(--ink-soft); }
+  .down-arrow{ font-size:22px; color:var(--ink-soft); margin:6px 0; }
+
+  /* ---- legend ---- */
+  .legend{ display:flex; gap:18px; justify-content:center; margin-top:18px; flex-wrap:wrap; }
+  .legend span{ display:flex; align-items:center; gap:6px; font-size:12.5px; font-weight:700; color:var(--ink-soft); }
+  .dot{ width:12px; height:12px; border-radius:4px; display:inline-block; }
+  .dot.problem{ background:var(--teal); }
+  .dot.solution{ background:var(--coral); }
+
+  /* ---- cards grid ---- */
+  .cards-grid{ display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:4px; }
+  @media (max-width:640px){ .cards-grid{ grid-template-columns:1fr; } }
+
+  .card-scene{ perspective:1200px; height:172px; }
+  .card{
+    position:relative; width:100%; height:100%; cursor:pointer;
+    transform-style:preserve-3d; transition:transform .55s cubic-bezier(.4,.2,.2,1);
+  }
+  .card.flipped{ transform:rotateY(180deg); }
+  .face{
+    position:absolute; inset:0; border-radius:16px; padding:18px;
+    backface-visibility:hidden; display:flex; flex-direction:column;
+  }
+  .face.front{
+    background:var(--paper); border:2px solid var(--line);
+    align-items:flex-start; justify-content:space-between;
+  }
+  .face.back{
+    transform:rotateY(180deg); color:#fff; justify-content:center;
+  }
+  .card.problem .face.back{ background:linear-gradient(150deg, var(--teal), var(--teal-dark)); }
+  .card.solution .face.back{ background:linear-gradient(150deg, var(--coral), var(--coral-dark)); }
+
+  .card-tag{ font-size:11px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; }
+  .card.problem .card-tag{ color:var(--teal); }
+  .card.solution .card-tag{ color:var(--coral-dark); }
+  .card-term{ font-family:'Baloo 2'; font-weight:700; font-size:20px; color:var(--ink); }
+  .card-hint{ font-size:12px; color:var(--ink-soft); font-weight:600; }
+
+  .face.back .def{ font-size:14px; font-weight:700; line-height:1.4; margin:0 0 10px; }
+  .face.back .ex{ font-size:12.5px; font-weight:600; opacity:.92; line-height:1.4; margin:0; }
+  .face.back .ex b{ font-weight:800; }
+
+  /* ---- quiz ---- */
+  .quiz{ background:var(--paper); border:2px solid var(--line); border-radius:18px; padding:22px 22px 24px; }
+  .quiz-item{ margin-bottom:16px; }
+  .quiz-item:last-of-type{ margin-bottom:8px; }
+  .quiz-text{ font-size:14.5px; font-weight:700; color:var(--ink); margin:0 0 8px; line-height:1.5; }
+  select.blank{
+    font-family:'Nunito', sans-serif; font-weight:800; font-size:14px;
+    color:var(--teal-dark); background:var(--teal-bg); border:2px solid var(--teal);
+    border-radius:8px; padding:6px 10px; cursor:pointer;
+  }
+  select.blank.correct{ background:#E4F6E8; border-color:#2E9C4A; color:#1F7A36; }
+  select.blank.wrong{ background:#FCE7E4; border-color:#E4602F; color:#C24420; }
+  .feedback-line{ font-size:12.5px; font-weight:700; margin-top:6px; display:none; }
+  .feedback-line.show{ display:block; }
+  .feedback-line.ok{ color:#2E9C4A; }
+  .feedback-line.no{ color:#E4602F; }
+
+  .quiz-actions{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-top:18px; padding-top:16px; border-top:1px dashed var(--line); }
+  .score{ font-family:'Baloo 2'; font-weight:700; color:var(--teal-dark); font-size:16px; }
+  button.action{
+    font-family:'Nunito', sans-serif; font-weight:800; font-size:14px; border:none; border-radius:10px;
+    padding:11px 20px; cursor:pointer; transition:transform .15s ease;
+  }
+  button.action:active{ transform:translateY(2px); }
+  .btn-check{ background:var(--teal); color:#fff; }
+  .btn-reset{ background:#fff; color:var(--ink-soft); border:2px solid var(--line); }
+
+  footer{ text-align:center; margin-top:34px; font-size:12px; color:var(--ink-soft); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="mascot" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="12" r="9" stroke="#fff" stroke-width="2"/>
+        <path d="M9 12h6M12 9v6" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div>
+      <p class="eyebrow">EF06CO06 · Revisão de conceitos</p>
+      <h1>Conceitos-Chave da Computação</h1>
+    </div>
+  </header>
+
+  <!-- ===================== FLOW DIAGRAM ===================== -->
+  <p class="section-title"><span class="num">1</span> Como os conceitos se conectam</p>
+
+  <div class="flow">
+    <div class="flow-row">
+      <div class="flow-node problem">Instância<br><span style="font-weight:600;font-size:12px;">um caso específico</span></div>
+      <div class="arrow">→</div>
+      <div class="flow-node problem">Padrão<br><span style="font-weight:600;font-size:12px;">o que se repete</span></div>
+      <div class="arrow">→</div>
+      <div class="flow-node problem">Generalização<br><span style="font-weight:600;font-size:12px;">uma regra única</span></div>
+    </div>
+
+    <p class="flow-caption">essa regra só funciona de verdade no código com a ajuda de dois ingredientes:</p>
+
+    <div class="flow-merge">
+      <div class="flow-merge-row">
+        <div class="flow-node solution">Variável<br><span style="font-weight:600;font-size:12px;">guarda o valor</span></div>
+        <div class="plus">+</div>
+        <div class="flow-node solution">Parâmetro<br><span style="font-weight:600;font-size:12px;">o usuário informa</span></div>
+      </div>
+      <div class="down-arrow">↓</div>
+      <div class="flow-node final">Algoritmo Genérico</div>
+    </div>
+
+    <div class="legend">
+      <span><i class="dot problem"></i> Entendendo o problema</span>
+      <span><i class="dot solution"></i> Construindo a solução</span>
+    </div>
+  </div>
+
+  <!-- ===================== FLASHCARDS ===================== -->
+  <p class="section-title"><span class="num">2</span> Vire as fichas e leia a definição</p>
+
+  <div class="cards-grid" id="cardsGrid">
+
+    <div class="card-scene"><div class="card problem" tabindex="0" role="button">
+      <div class="face front">
+        <span class="card-tag">Entendendo o problema</span>
+        <span class="card-term">Instância</span>
+        <span class="card-hint">toque para ver a definição</span>
+      </div>
+      <div class="face back">
+        <p class="def">É um caso real, específico e com números fixos de um problema.</p>
+        <p class="ex"><b>Exemplo:</b> fazer um bolo para exatamente 4 pessoas, usando 2 xícaras de farinha.</p>
+      </div>
+    </div></div>
+
+    <div class="card-scene"><div class="card solution" tabindex="0" role="button">
+      <div class="face front">
+        <span class="card-tag">Construindo a solução</span>
+        <span class="card-term">Variável</span>
+        <span class="card-hint">toque para ver a definição</span>
+      </div>
+      <div class="face back">
+        <p class="def">É uma caixinha na memória do computador com um nome. O valor dentro dela pode mudar.</p>
+        <p class="ex"><b>Exemplo:</b> a caixinha <b>quantidade_pessoas</b> guarda 4 hoje e pode guardar 12 amanhã.</p>
+      </div>
+    </div></div>
+
+    <div class="card-scene"><div class="card problem" tabindex="0" role="button">
+      <div class="face front">
+        <span class="card-tag">Entendendo o problema</span>
+        <span class="card-term">Padrão</span>
+        <span class="card-hint">toque para ver a definição</span>
+      </div>
+      <div class="face back">
+        <p class="def">É descobrir o que é igual e o que é diferente em vários casos parecidos.</p>
+        <p class="ex"><b>Exemplo:</b> em receitas para 4, 8 e 12 pessoas, o modo de preparo é igual; só a quantidade muda.</p>
+      </div>
+    </div></div>
+
+    <div class="card-scene"><div class="card solution" tabindex="0" role="button">
+      <div class="face front">
+        <span class="card-tag">Construindo a solução</span>
+        <span class="card-term">Parâmetro</span>
+        <span class="card-hint">toque para ver a definição</span>
+      </div>
+      <div class="face back">
+        <p class="def">É o dado que o usuário digita quando o programa faz uma pergunta.</p>
+        <p class="ex"><b>Exemplo:</b> o programa pergunta "Quantas pessoas?" e você digita 8 — esse 8 é o parâmetro.</p>
+      </div>
+    </div></div>
+
+    <div class="card-scene"><div class="card problem" tabindex="0" role="button">
+      <div class="face front">
+        <span class="card-tag">Entendendo o problema</span>
+        <span class="card-term">Generalização</span>
+        <span class="card-hint">toque para ver a definição</span>
+      </div>
+      <div class="face back">
+        <p class="def">É criar uma regra única que resolve todos os casos de uma vez.</p>
+        <p class="ex"><b>Exemplo:</b> uma única receita que funciona para qualquer número de pessoas digitado.</p>
+      </div>
+    </div></div>
+
+    <div class="card-scene"><div class="card solution" tabindex="0" role="button">
+      <div class="face front">
+        <span class="card-tag">Construindo a solução</span>
+        <span class="card-term">Algoritmo Genérico</span>
+        <span class="card-hint">toque para ver a definição</span>
+      </div>
+      <div class="face back">
+        <p class="def">É um passo a passo que usa variáveis no lugar de números fixos para resolver qualquer situação.</p>
+        <p class="ex"><b>Exemplo:</b> um algoritmo de receita que calcula os ingredientes para qualquer quantidade de pessoas.</p>
+      </div>
+    </div></div>
+
+  </div>
+
+  <!-- ===================== QUIZ ===================== -->
+  <p class="section-title"><span class="num">3</span> Desafio rápido</p>
+
+  <div class="quiz" id="quiz">
+
+    <div class="quiz-item" data-answer="Instância">
+      <p class="quiz-text">1. Calcular o troco de uma compra de R$ 7,00, paga com uma nota de R$ 10,00, é um exemplo de
+        <select class="blank">
+          <option value="">selecione...</option>
+        </select>.
+      </p>
+      <p class="feedback-line"></p>
+    </div>
+
+    <div class="quiz-item" data-answer="Padrão">
+      <p class="quiz-text">2. Perceber que, em três receitas diferentes, o modo de preparo é sempre igual e só a quantidade de ingredientes muda é encontrar um
+        <select class="blank">
+          <option value="">selecione...</option>
+        </select>.
+      </p>
+      <p class="feedback-line"></p>
+    </div>
+
+    <div class="quiz-item" data-answer="Generalização">
+      <p class="quiz-text">3. Criar uma única fórmula que calcula o troco para qualquer valor de compra e qualquer valor pago é fazer uma
+        <select class="blank">
+          <option value="">selecione...</option>
+        </select>.
+      </p>
+      <p class="feedback-line"></p>
+    </div>
+
+    <div class="quiz-item" data-answer="Variável">
+      <p class="quiz-text">4. A caixinha chamada <b>salario</b>, que guarda R$ 1.200 em um mês e R$ 1.500 em outro, é uma
+        <select class="blank">
+          <option value="">selecione...</option>
+        </select>.
+      </p>
+      <p class="feedback-line"></p>
+    </div>
+
+    <div class="quiz-item" data-answer="Parâmetro">
+      <p class="quiz-text">5. Quando o programa pergunta "Qual é o valor pago?" e o usuário responde 15, o número 15 digitado é um
+        <select class="blank">
+          <option value="">selecione...</option>
+        </select>.
+      </p>
+      <p class="feedback-line"></p>
+    </div>
+
+    <div class="quiz-item" data-answer="Algoritmo Genérico">
+      <p class="quiz-text">6. Um passo a passo que calcula o troco de qualquer compra, usando variáveis no lugar de números fixos, é um
+        <select class="blank">
+          <option value="">selecione...</option>
+        </select>.
+      </p>
+      <p class="feedback-line"></p>
+    </div>
+
+    <div class="quiz-actions">
+      <span class="score" id="scoreLabel">Nota: — / 10</span>
+      <div style="display:flex; gap:10px;">
+        <button class="action btn-reset" id="quizReset">Tentar de novo</button>
+        <button class="action btn-check" id="quizCheck">Verificar respostas</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>Plano de Aula — Computação BNCC — 6º Ano · EF06CO06 · Conceitos-chave</footer>
+</div>
+
+<script>
+  // ---- flashcards ----
+  document.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('click', () => card.classList.toggle('flipped'));
+    card.addEventListener('keydown', e => {
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); card.classList.toggle('flipped'); }
+    });
+  });
+
+  // ---- quiz ----
+  const TERMS = ["Instância", "Padrão", "Generalização", "Variável", "Parâmetro", "Algoritmo Genérico"];
+  const selects = document.querySelectorAll('select.blank');
+  selects.forEach(sel => {
+    TERMS.forEach(term => {
+      const opt = document.createElement('option');
+      opt.value = term; opt.textContent = term;
+      sel.appendChild(opt);
+    });
+  });
+
+  document.getElementById('quizCheck').addEventListener('click', () => {
+    let score = 0;
+    document.querySelectorAll('.quiz-item').forEach(item => {
+      const answer = item.dataset.answer;
+      const sel = item.querySelector('select.blank');
+      const fb = item.querySelector('.feedback-line');
+      sel.classList.remove('correct','wrong');
+      if(sel.value === answer){
+        sel.classList.add('correct');
+        fb.textContent = 'Isso! Resposta certa.';
+        fb.className = 'feedback-line show ok';
+        score++;
+      } else if (sel.value === '') {
+        fb.textContent = 'Escolha uma opção antes de verificar.';
+        fb.className = 'feedback-line show no';
+      } else {
+        sel.classList.add('wrong');
+        fb.textContent = 'Quase! A resposta certa é "' + answer + '".';
+        fb.className = 'feedback-line show no';
+      }
+    });
+    const nota = (score / 6 * 10).toFixed(1).replace('.', ',');
+    document.getElementById('scoreLabel').textContent = 'Nota: ' + nota + ' / 10';
+  });
+
+  document.getElementById('quizReset').addEventListener('click', () => {
+    document.querySelectorAll('.quiz-item').forEach(item => {
+      const sel = item.querySelector('select.blank');
+      const fb = item.querySelector('.feedback-line');
+      sel.value = '';
+      sel.classList.remove('correct','wrong');
+      fb.className = 'feedback-line';
+    });
+    document.getElementById('scoreLabel').textContent = 'Nota: — / 10';
+  });
+</script>
+</body>
+</html>
